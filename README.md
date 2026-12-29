@@ -2,8 +2,8 @@
 <div align="center">
   <a href="https://github.com/itchiii16/ToDoList">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-      <img src="assets/logo.svg" alt="TDL logo: a black cat lying on the letters TDL" width="220">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg">
+      <img src="assets/logo/logo.svg" alt="TDL logo: a black cat lying on the letters TDL" width="220">
     </picture>
   </a>
 
@@ -14,7 +14,7 @@
   </p>
 </div>
 
-![The TDL app](assets/screenshot.png)
+![The TDL app](docs/screenshot.png)
 
 ## 📖 About The Project
 
@@ -74,12 +74,11 @@ ToDoList/
 │   ├── ui.js           # Component behaviour (select, date picker, drawer, toast...)
 │   └── script.js       # Tasks, filters, search, undo and pages
 ├── assets/
-│   ├── logo.svg        # The logo (logo-dark.svg for dark backgrounds, logo.png as a picture)
-│   ├── logo-original.png    # The first TDL logo
-│   ├── favicon.svg     # App icon, also used in the header
-│   ├── apple-touch-icon.png # iPhone home-screen icon
-│   ├── screenshot.png  # The picture above
 │   ├── fonts/          # Inter and its licence
-│   └── *-LICENSE.txt   # Lucide and shadcn/ui licences
+│   ├── icons/          # App icon (also used in the header) and iPhone home-screen icon
+│   └── logo/           # The logo: light, dark and PNG versions, plus the first TDL logo
+├── docs/
+│   └── screenshot.png  # The picture above
+├── licenses/           # Lucide and shadcn/ui licences
 └── README.md
 ```
