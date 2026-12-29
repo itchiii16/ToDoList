@@ -18,7 +18,7 @@
 
 ## 📖 About The Project
 
-**TDL** keeps your tasks, your calendar and your progress on one page. The cat from the logo lies on top of the list and flicks its tail when you finish something. Look at its face: the eye, the nose and the wink spell **T D L**.
+**TDL** keeps your tasks, your calendar and your progress on one page. The cat from the logo lies on top of the list. It breathes, blinks and watches your mouse, gets happy when you finish a task, and naps when everything is done. You can pet it too. Look at its face: the eye, the nose and the wink spell **T D L**.
 
 It uses **Local Storage** to save your data, so your tasks are still there after you close the browser, with no account or server.
 
@@ -70,6 +70,7 @@ ToDoList/
 │   ├── ui.css          # Theme, font and components (buttons, cards, menus, calendar...)
 │   └── style.css       # The app's layout, category colours and the cat
 ├── js/
+│   ├── cat.js          # The cat's moods and where it looks
 │   ├── ui.js           # Component behaviour (select, date picker, drawer, toast...)
 │   └── script.js       # Tasks, filters, search, undo and pages
 ├── assets/

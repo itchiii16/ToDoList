@@ -85,21 +85,104 @@
     overflow: visible;
     view-transition-name: cat;
 }
-/* The face spells TDL: eyelid and pupil, nose, wink */
 .iris { fill: var(--iris); }
-.lid { stroke: var(--lid); }
+.lid { fill: none; stroke: var(--lid); stroke-width: 2.8; }
 .pupil { fill: var(--lid); }
+.glint { fill: #ffffff; }
 .nose { fill: var(--nose); }
 .blush { fill: var(--blush); }
-.ear { stroke: var(--blush); }
-.lines { stroke: var(--lines); }
-.tail { transform-origin: 50px 222px; }
-.cat.flick .tail { animation: flick 700ms var(--ease-in-out); }
+.ear { fill: none; stroke: var(--blush); stroke-width: 3.4; }
+.lines { fill: none; stroke: var(--lines); stroke-width: 3.8; }
+.lines.mouth { stroke-width: 2.3; }
+.cat :is(.lid, .ear, .lines, .zed) { stroke-linecap: round; stroke-linejoin: round; }
+.hearts { fill: var(--blush); }
+.cat-large .hearts { fill: #ffffff; }
+.zeds { fill: none; stroke: var(--ring); stroke-width: 2.6; }
 
-@keyframes flick {
-    30% { transform: rotate(9deg); }
-    65% { transform: rotate(-3deg); }
+/* An invisible button over the cat's back, so it can be petted without covering anything on the card */
+.pet { position: absolute; z-index: 1; width: var(--cat-width); height: calc(var(--cat-width) * 0.34); top: calc(var(--cat-width) * -0.34); padding: 0; border: 1px solid transparent; border-radius: var(--radius-3xl); background: none; }
+
+/* ---------- The cat, moving ----------
+   js/cat.js sets data-mood to idle, happy or sleep, and --look-x / --look-y for the eye. */
+.cat-breath { transform-origin: 240px 233px; animation: breathe 4.6s ease-in-out infinite alternate; }
+.cat-nod { transform-origin: 292px 205px; animation: nod 4.6s ease-in-out infinite alternate; }
+.cat-head { transform-origin: 292px 205px; transition: transform 320ms var(--ease-out); }
+.cat-arm { transform-origin: 256px 228px; animation: dangle 5.4s ease-in-out infinite alternate; }
+.tail { transform-origin: 50px 222px; animation: sway 3.8s ease-in-out infinite alternate; }
+.eye-open { transform-origin: 301px 158px; animation: blink 5.2s linear infinite; }
+.gaze { transform: translate(calc(var(--look-x, 0) * 1px), calc(var(--look-y, 0) * 1px)); transition: transform 180ms var(--ease-out); }
+.cat :is(.eye-happy, .eye-sleep) { visibility: hidden; }
+
+@keyframes breathe { to { transform: scaleY(1.022); } }
+@keyframes nod { from { transform: rotate(-0.7deg); } to { transform: translateY(-1.8px) rotate(0.9deg); } }
+@keyframes dangle { from { transform: rotate(-2.5deg); } to { transform: rotate(3deg); } }
+@keyframes sway { from { transform: rotate(-3deg); } to { transform: rotate(5deg); } }
+@keyframes blink { 0%, 93%, 98%, 100% { transform: none; } 95%, 96% { transform: scaleY(0.08); } }
+
+/* Happy: a task is done, or someone petted it */
+.cat[data-mood="happy"] .eye-open { visibility: hidden; }
+.cat[data-mood="happy"] .eye-happy { visibility: visible; }
+.cat[data-mood="happy"] .cat-head { transform: translateY(-2.5px) rotate(-2.2deg); }
+.cat[data-mood="happy"] .tail { animation: wag 480ms ease-in-out 3; }
+.cat[data-mood="happy"] .cat-arm { animation: dangle 480ms ease-in-out 4 alternate; }
+.hearts > g { opacity: 0; }
+.cat[data-mood="happy"] .hearts > g { animation: float-up 1.3s var(--ease-out) both; }
+.cat[data-mood="happy"] .hearts > g:nth-child(2) { animation-delay: 120ms; }
+.cat[data-mood="happy"] .hearts > g:nth-child(3) { animation-delay: 260ms; }
+@keyframes wag { 25% { transform: rotate(12deg); } 75% { transform: rotate(-5deg); } }
+@keyframes float-up { from { opacity: 0; transform: translateY(26px) scale(0.6); } 25% { opacity: 1; } 60% { opacity: 1; } to { opacity: 0; transform: translateY(-16px); } }
+
+/* Asleep: everything on the list is done */
+.cat[data-mood="sleep"] .eye-open { visibility: hidden; }
+.cat[data-mood="sleep"] .eye-sleep { visibility: visible; }
+.cat[data-mood="sleep"] .cat-head { transform: translateY(3px) rotate(2.5deg); }
+.cat[data-mood="sleep"] :is(.cat-breath, .cat-nod) { animation-duration: 3.4s; }
+.cat[data-mood="sleep"] .tail { animation-duration: 7s; }
+.zeds > g { opacity: 0; }
+.cat[data-mood="sleep"] .zeds > g { animation: drift 3.9s ease-out infinite; }
+.cat[data-mood="sleep"] .zeds > g:nth-child(2) { animation-delay: 0.9s; }
+.cat[data-mood="sleep"] .zeds > g:nth-child(3) { animation-delay: 1.8s; }
+@keyframes drift { from { opacity: 0; transform: translate(-6px, 10px); } 25% { opacity: 1; } 60% { opacity: 1; } 85%, to { opacity: 0; transform: translate(4px, -8px); } }
+
+/* The big one on the welcome page moves more, because it's the first thing people see */
+.cat-large .cat-nod { animation: nod-big 3.4s ease-in-out infinite alternate; }
+.cat-large .cat-arm { animation: dangle-big 3.8s ease-in-out infinite alternate; }
+.cat-large .tail { animation: sway-big 2.6s ease-in-out infinite alternate; }
+@keyframes nod-big { from { transform: rotate(-1.6deg); } to { transform: translateY(-3px) rotate(2deg); } }
+@keyframes dangle-big { from { transform: rotate(-5deg); } to { transform: rotate(6deg); } }
+@keyframes sway-big { from { transform: rotate(-6deg); } to { transform: rotate(11deg); } }
+
+/* Hello: it has just woken up and waves a paw */
+.cat[data-mood="hello"] .cat-head { transform: translateY(-4px) rotate(-3.5deg); }
+.cat[data-mood="hello"] .cat-arm { animation: wave 1.9s ease-in-out both; }
+.cat[data-mood="hello"] .hearts > g { animation: float-up 1.3s var(--ease-out) 300ms both; }
+.cat[data-mood="hello"] .hearts > g:nth-child(2) { animation-delay: 420ms; }
+.cat[data-mood="hello"] .hearts > g:nth-child(3) { animation-delay: 560ms; }
+@keyframes wave { 0%, 100% { transform: none; } 20%, 52% { transform: rotate(-62deg); } 36%, 68% { transform: rotate(-36deg); } 82% { transform: rotate(-56deg); } }
+
+/* Already snoring when you arrive */
+.cat-large .zeds { transform: translate(-14px, 8px); }
+.cat-large[data-mood="sleep"] .zeds > g { animation-delay: -1.2s; }
+.cat-large[data-mood="sleep"] .zeds > g:nth-child(2) { animation-delay: -0.7s; }
+.cat-large[data-mood="sleep"] .zeds > g:nth-child(3) { animation-delay: -0.2s; }
+
+/* Leaning in to see what you're typing */
+.cat-large.curious .cat-head { transform: translate(-3px, 2px) rotate(-7deg); }
+
+/* No mouse to follow on a phone, so the eye looks around by itself */
+@media (hover: none) {
+    .cat-large:not(.curious) .gaze { animation: look-around 7s ease-in-out infinite; }
 }
+@keyframes look-around { 0%, 18%, 100% { transform: none; } 24%, 44% { transform: translate(-4.5px, 1.2px); } 52%, 72% { transform: translate(4.2px, -0.8px); } 80% { transform: none; } }
+
+/* The little one that pops up from the bottom when the big cat is out of view */
+.peek { --cat-width: 230px; position: fixed; z-index: 4; right: 40px; bottom: 0; width: var(--cat-width); height: calc(var(--cat-width) * 0.46); overflow: hidden; pointer-events: none; visibility: hidden; transition: visibility 360ms; }
+.cat-peek { top: auto; bottom: calc(var(--cat-width) * -0.357); left: 0; view-transition-name: none; transform: translateY(68%); transition: transform 360ms var(--ease-drawer); }
+.peek.show { visibility: visible; }
+.peek.show .cat-peek { transform: none; }
+
+/* Rest while the cat is out of sight */
+.cat.paused * { animation-play-state: paused; }
 
 /* ---------- Welcome ---------- */
 .welcome { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--field); }
@@ -112,7 +195,7 @@
 .welcome-sheet { background: var(--card); }
 .dark .welcome-sheet { background: var(--background); }
 .welcome-grid { --cat-width: min(580px, 45vw); position: relative; padding-top: 40px; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
-.cat-large { right: 24px; }
+.cat-large, .cat-large + .pet { right: 24px; }
 .welcome-start { --h: 44px; --text-sm: 1rem; max-width: min(440px, 36vw); }
 .welcome-start .label { font-weight: 600; text-wrap: balance; }
 .welcome-start .label .muted { font-weight: 400; }
@@ -163,7 +246,7 @@
 .greeting span { display: block; }
 
 .progress-card { --cat-width: 248px; position: relative; padding: 24px; background: var(--glow), var(--card); }
-.cat-small { right: 32px; }
+.cat-small, .cat-small + .pet { right: 32px; }
 .progress-block { width: calc(100% - var(--cat-width) - 36px); }
 .progress-label { margin-bottom: 8px; font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .progress-done { background: var(--bar); }
@@ -285,7 +368,7 @@
 
     .greeting { margin: 4px 0 70px; }
     .progress-card { --cat-width: 188px; padding: 20px; min-height: 80px; }
-    .cat-small { right: 24px; }
+    .cat-small, .cat-small + .pet { right: 24px; }
     .progress-block { width: calc(100% - var(--cat-width) - 20px); }
 
     .doing-list { display: flex; margin-inline: -16px; padding: 0 16px 8px; margin-bottom: -8px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; scrollbar-width: none; }
@@ -303,6 +386,8 @@
 
     .welcome-start { max-width: 46vw; }
     .welcome-grid { --cat-width: 41vw; }
+
+    .peek { --cat-width: 176px; right: calc(50% - 128px); bottom: calc(76px + env(safe-area-inset-bottom)); }
 
     .toast { right: auto; left: 50%; bottom: calc(100px + env(safe-area-inset-bottom)); transform: translate(-50%, 16px); }
     .toast.show { transform: translate(-50%, 0); }
@@ -350,7 +435,8 @@
     .welcome-top { padding-top: 16px; padding-bottom: 104px; }
     .welcome h1 { font-size: clamp(2.5rem, 13.5vw, 4rem); }
     .welcome-grid { --cat-width: min(270px, 74vw); padding-top: calc(var(--cat-width) * 0.357 + 16px); }
-    .cat-large { right: 16px; }
+    .cat-large, .cat-large + .pet { right: 16px; }
+    .cat-large .hearts { transform: translate(44px, 8px); }     /* clear of the headline */
     .welcome-start { max-width: none; }
     .dialog-footer #formDelete { flex: 0 1 auto; }
     .quick-dates { gap: 4px; }
@@ -369,7 +455,10 @@
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 220ms; }
 
 @media (prefers-reduced-motion: reduce) {
-    .cat.flick .tail, .just-done .checkbox::after { animation: none; }
+    /* The cat still changes its face, but nothing sways, floats or drifts. */
+    .cat *, .just-done .checkbox::after { animation: none !important; }
+    .cat-head, .gaze, .peek, .cat-peek { transition: none; }
+    .cat[data-mood="happy"] .hearts > g, .cat[data-mood="sleep"] .zeds > g { opacity: 1; }
     .dock button:active { transform: none; }
     .toast, .toast.show { transform: none; }
 }

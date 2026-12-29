@@ -143,7 +143,10 @@ function showPage(page) {
     $("listPage").hidden = page !== "list";
     updateBrowserBar();
     if (page === "list") render();
-    else renderWelcome();
+    else {
+        renderWelcome();
+        cats.welcome();
+    }
     window.scrollTo(0, 0);
 }
 
@@ -252,7 +255,7 @@ function updateStatus(id, newStatus) {
     justDoneId = newStatus === "done" ? id : null;
     render();
     justDoneId = null;
-    if (newStatus === "done") flickTail();
+    if (newStatus === "done") cats.happy();
 }
 
 function editTask(id, { text, category: taskCategory, due, time }) {
@@ -456,6 +459,8 @@ function renderSummary(tasks) {
     else if (open === 0) headline = "All done, nap time";
     $("headline").textContent = headline;
     document.title = open ? `(${open}) TDL` : "TDL";
+
+    cats.sleepWhen(total > 0 && open === 0);
 
     $("progressText").textContent = total ? `${done} of ${total} done` : "Nothing to track yet";
     $("progressBar").querySelector(".progress-done").style.width = total ? `${(done / total) * 100}%` : "0";
@@ -740,13 +745,6 @@ function slideRows(oldTops) {
     });
 }
 
-function flickTail() {
-    const cat = document.querySelector(".cat-small");
-    cat.classList.remove("flick");
-    void cat.getBoundingClientRect();      // restart the animation if it's still running
-    cat.classList.add("flick");
-}
-
 function focusControl(id, act) {
     const row = document.querySelector(`[data-id="${id}"]`);
     const control = row?.querySelector(`[data-act="${act}"]`) || row?.querySelector('[data-act="menu"]');
@@ -756,6 +754,7 @@ function focusControl(id, act) {
 // --- START ---
 document.addEventListener("DOMContentLoaded", () => {
     startUI({ iconFor });
+    cats.start();
     calendar = createCalendar($("calendar"), {
         selected: () => (query ? null : scope),
         onPick: pickDay,
@@ -781,6 +780,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (addTask({ text: input.value, category: $("welcomeCategory").value })) {
             write("name", $("nameInput").value.trim());
             input.value = "";
+            cats.happy();
             goTo("list");
         } else {
             input.focus();
