@@ -21,6 +21,7 @@ Things to try by hand after changing the app. Open `index.html` in a browser fir
 ## Saving and looks
 
 - [ ] Refresh the page. The tasks are still there.
-- [ ] Switch between light and dark mode, then refresh. The choice is kept.
+- [ ] Open Appearance (the palette button). Try each color in Light and Dark, then refresh. The choice is kept.
+- [ ] Set the mode to Auto. The app follows the device's light or dark setting.
 - [ ] Open the app on a phone. The bottom bar switches between tasks, calendar and activity.
 - [ ] Use the app with only the keyboard.

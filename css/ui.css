@@ -486,3 +486,24 @@ legend.label { margin-bottom: 8px; }
     .progress span, .day-dots span { forced-color-adjust: none; }
     [aria-pressed="true"], .toggle:has(input:checked) { outline: 2px solid; }
 }
+
+/* ---------- Appearance menu ---------- */
+.look-popover { width: min(340px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow-y: auto; padding: 18px; }
+.look-popover h2 { margin-bottom: 14px; font-size: 1.125rem; font-weight: 700; }
+.look-popover legend { margin-bottom: 8px; color: var(--muted-foreground); font-size: 0.875rem; font-weight: 500; }
+.look-popover fieldset + fieldset { margin-top: 18px; }
+.look-popover .tabs-list { height: calc(var(--h) + 8px); }
+.tabs-trigger:has(input) { position: relative; cursor: pointer; }
+.tabs-trigger input, .look input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.tabs-trigger:has(input:checked) { background: var(--card); color: var(--foreground); box-shadow: var(--shadow-sm); }
+.dark .tabs-trigger:has(input:checked) { background: var(--accent); }
+.looks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 12px; }
+.look { position: relative; display: grid; gap: 7px; justify-items: center; color: var(--muted-foreground); font-size: 0.875rem; font-weight: 500; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.look-art { display: grid; place-items: center; width: 100%; height: 70px; border-radius: 20px; background: var(--tile); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12); transition: transform 140ms var(--ease-out); }
+.look-art svg { width: 54px; height: 45px; }
+.look:active .look-art { transform: scale(0.96); }
+.look:has(input:checked) { color: var(--foreground); font-weight: 650; }
+.look:has(input:checked) .look-art { outline: 2.5px solid var(--foreground); outline-offset: 2.5px; }
+.look:has(input:focus-visible) .look-art, .tabs-trigger:has(input:focus-visible) { box-shadow: 0 0 0 6px color-mix(in oklab, var(--ring) 45%, transparent); }
+@media (prefers-reduced-motion: reduce) { .look-art { transition: none; } }
+@media (forced-colors: active) { .look:has(input:checked) .look-art, .tabs-trigger:has(input:checked) { outline: 3px solid Highlight; } }

@@ -1,4 +1,4 @@
-// The TDL app: tasks, dates, filters and pages. The building blocks it uses are in ui.js.
+// Inky: tasks, dates, filters and pages. The building blocks it uses are in ui.js.
 
 // --- SETTINGS ---
 const CATEGORIES = ["work", "personal", "school", "ideas", "urgent"];
@@ -113,28 +113,56 @@ function isLate(task) {
     return Boolean(task.time) && task.time < clock;
 }
 
-// --- THEME ---
-function isDark() {
-    return document.documentElement.classList.contains("dark");
+// --- APPEARANCE ---
+// "theme" is light or dark, and is missing when it follows the device. "look" is the colour, and is missing for mint.
+const LOOKS = ["mint", "mono", "ube", "ocean", "sakura", "latte"];
+const deviceDark = window.matchMedia("(prefers-color-scheme: dark)");
+
+function setting(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
 }
 
-function setTheme(dark) {
-    document.documentElement.classList.toggle("dark", dark);
-    document.querySelectorAll(".theme-btn").forEach((btn) => {
-        btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-    });
+function saveSetting(key, value) {
+    if (value) return write(key, value);
+    try { localStorage.removeItem(key); } catch (e) {}
+}
+
+function savedMode() {
+    const mode = setting("theme");
+    return mode === "light" || mode === "dark" ? mode : "auto";
+}
+
+function savedLook() {
+    const look = setting("look");
+    return LOOKS.includes(look) ? look : "mint";
+}
+
+function applyAppearance() {
+    const root = document.documentElement;
+    const mode = savedMode();
+    const look = savedLook();
+    root.classList.toggle("dark", mode === "auto" ? deviceDark.matches : mode === "dark");
+    if (look === "mint") delete root.dataset.look;
+    else root.dataset.look = look;
+    document.querySelector(`#lookPopover [name="mode"][value="${mode}"]`).checked = true;
+    document.querySelector(`#lookPopover [name="look"][value="${look}"]`).checked = true;
     updateBrowserBar();
 }
 
 function updateBrowserBar() {
-    const onWelcome = !$("welcomePage").hidden;
-    const color = isDark() ? "#07120f" : (onWelcome ? "#05372b" : "#e2f5ef");
-    document.querySelector('meta[name="theme-color"]').content = color;
+    const bar = $("welcomePage").hidden ? "--browser-app" : "--browser-welcome";
+    document.querySelector('meta[name="theme-color"]').content = getComputedStyle(document.documentElement).getPropertyValue(bar).trim();
 }
 
-function toggleTheme() {
-    setTheme(!isDark());
-    write("theme", isDark() ? "dark" : "light");
+function openAppearance(event) {
+    if (!hasPopover) {      // very old browsers: just switch between light and dark
+        write("theme", document.documentElement.classList.contains("dark") ? "light" : "dark");
+        applyAppearance();
+        return;
+    }
+    if (openPopover($("lookPopover"), event.currentTarget, "end")) {
+        document.querySelector('#lookPopover [name="look"]:checked').focus({ preventScroll: true });
+    }
 }
 
 // --- PAGES AND VIEWS ---
@@ -201,7 +229,7 @@ function renderWelcome() {
     $("welcomeLabel").textContent = returning ? "What do you need to do next?" : "What's the first thing you need to do?";
     $("welcomeSubmit").textContent = returning ? "Add to my list" : "Start my list";
     $("skipBtn").textContent = !returning ? "Skip to an empty list" : open ? `Go to my list (${open} to go)` : "Go to my list";
-    document.title = "TDL - Your To-Do List Companion";
+    document.title = "Inky - Your To-Do List Companion";
 }
 
 // --- CHANGING TASKS ---
@@ -458,7 +486,7 @@ function renderSummary(tasks) {
     if (total === 0) headline = "Your list is empty";
     else if (open === 0) headline = "All done, nap time";
     $("headline").textContent = headline;
-    document.title = open ? `(${open}) TDL` : "TDL";
+    document.title = open ? `(${open}) Inky` : "Inky";
 
     cats.sleepWhen(total > 0 && open === 0);
 
@@ -761,7 +789,14 @@ document.addEventListener("DOMContentLoaded", () => {
         categoriesOn: (day) => dayMarks.get(day) || [],
     });
 
-    document.querySelectorAll(".theme-btn").forEach((btn) => btn.addEventListener("click", toggleTheme));
+    document.querySelectorAll(".look-btn").forEach((btn) => btn.addEventListener("click", openAppearance));
+    watchPopover($("lookPopover"));
+    $("lookPopover").addEventListener("change", ({ target }) => {
+        if (target.name === "mode") saveSetting("theme", target.value === "auto" ? null : target.value);
+        else saveSetting("look", target.value === "mint" ? null : target.value);
+        applyAppearance();
+    });
+    deviceDark.addEventListener("change", applyAppearance);
     $("homeBtn").addEventListener("click", () => goTo("welcome"));
 
     // Welcome page
@@ -843,7 +878,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Keep two open tabs in step, and notice when the day changes.
     window.addEventListener("storage", (event) => {
-        if (event.key === "theme") setTheme(event.newValue === "dark");
+        if (event.key === "theme" || event.key === "look") applyAppearance();
         else if (!$("listPage").hidden) render(false);
     });
     document.addEventListener("visibilitychange", () => {
@@ -856,5 +891,5 @@ document.addEventListener("DOMContentLoaded", () => {
     const firstPage = history.state?.page || (getTasks().length ? "list" : "welcome");
     history.replaceState({ page: firstPage }, "");
     showPage(firstPage);
-    setTheme(isDark());
+    applyAppearance();
 });

@@ -1,0 +1,470 @@
+/*
+ * The looks people can choose in the Appearance menu. Mint is the normal look, so it lives in ui.css and style.css.
+ * Each block below swaps the same variables for another colour. To add a look, copy a pair of blocks, give them
+ * a new name, and add that name to the Appearance menu in index.html.
+ */
+
+/* Ube */
+:root[data-look="ube"]:not(.dark) {
+    --background: #f9f7fd;
+    --foreground: #18151f;
+    --primary: #d3bcfe;
+    --primary-foreground: #18151f;
+    --primary-gradient: linear-gradient(100deg, #cdb3fe, #e6dafe);
+    --secondary: #f0ecf8;
+    --muted: #edeaf6;
+    --muted-foreground: #605a6c;
+    --accent: #f0ecf8;
+    --border: #e3deee;
+    --input: #f1edf9;
+    --control: #857f93;
+    --ring: #634e86;
+    --cat: #18151f;
+    --cat-check: #cdb3fe;
+    --cat-seam: #645481;
+    --logo-check: #cdb3fe;
+    --field: linear-gradient(100deg, #332746 0%, #634e86 34%, #b38df1 74%, #e7dcff 100%);
+    --mist: radial-gradient(70rem 34rem at 92% -8rem, #ece4fe 0%, rgb(236 228 254 / 0) 70%), linear-gradient(#f2edfd, #f9f7fd 30rem);
+    --glow: radial-gradient(75% 90% at 50% 118%, #e9deff 0%, rgb(233 222 255 / 0) 100%);
+    --bar: linear-gradient(90deg, #332746, #775ea1);
+    --doing: #d3bcfe;
+    --spark: #b38df1;
+    --on-spark: #18151f;
+    --field-phone: linear-gradient(174deg, #332746, #634e86 calc(100% - 180px), #b38df1 calc(100% - 44px), #e7dcff 100%);
+    --dock: radial-gradient(9rem 5rem at 0% 100%, rgb(179 141 241 / 0.7), rgb(179 141 241 / 0)), rgb(28 23 37 / 0.93);
+    --dock-on: #e6dafe;
+    --browser-app: #f2edfd;
+    --browser-welcome: #332746;
+    --work: #634e86;
+    --work-dot: #634e86;
+    --work-fill: linear-gradient(135deg, #3a2e4f, #775ea1);
+    --on-personal: #18151f;
+    --school: #e9e0fe;
+    --on-school: #18151f;
+    --school-dot: #9271c8;
+    --school-fill: linear-gradient(135deg, #c6a6fe, #e9e0fe);
+    --on-ideas: #18151f;
+}
+
+/* Ube, dark */
+:root.dark[data-look="ube"] {
+    --background: #110e16;
+    --foreground: #f8f5ff;
+    --card: #1d1925;
+    --popover: #25202e;
+    --primary: #d3bcfe;
+    --primary-foreground: #18151f;
+    --primary-gradient: linear-gradient(100deg, #cdb3fe, #e6dafe);
+    --secondary: #312a3d;
+    --muted: #312a3d;
+    --muted-foreground: #b6aec7;
+    --accent: #373045;
+    --border: rgb(230 218 254 / 0.13);
+    --input: rgb(230 218 254 / 0.09);
+    --control: #888099;
+    --ring: #e2d5fe;
+    --cat-eye: #18151f;
+    --cat-check: #b38df1;
+    --cat-seam: #cfc9db;
+    --logo-face: #18151f;
+    --logo-check: #b38df1;
+    --field: linear-gradient(100deg, #110e16 0%, #312743 34%, #614d84 76%, #9c7cd2 100%);
+    --mist: radial-gradient(60rem 32rem at 92% -8rem, rgb(119 94 161 / 0.55) 0%, rgb(119 94 161 / 0) 70%), linear-gradient(#110e16, #110e16);
+    --glow: radial-gradient(75% 90% at 50% 118%, rgb(179 141 241 / 0.24) 0%, rgb(179 141 241 / 0) 100%);
+    --bar: linear-gradient(90deg, #b38df1, #e6dafe);
+    --doing: #634f86;
+    --spark: #b38df1;
+    --on-spark: #18151f;
+    --field-phone: linear-gradient(174deg, #110e16, #312743 calc(100% - 180px), #614d84 calc(100% - 44px), #9c7cd2 100%);
+    --dock: radial-gradient(9rem 5rem at 0% 100%, rgb(179 141 241 / 0.45), rgb(179 141 241 / 0)), rgb(49 42 61 / 0.93);
+    --dock-on: #e6dafe;
+    --browser-app: #110e16;
+    --browser-welcome: #110e16;
+    --work: #634e86;
+    --work-dot: #b292ea;
+    --work-fill: linear-gradient(135deg, #44365d, #715999);
+    --on-personal: #18151f;
+    --school: #e9e0fe;
+    --on-school: #18151f;
+    --school-dot: #d3bcfe;
+    --school-fill: linear-gradient(135deg, #c6a6fe, #e9e0fe);
+    --on-ideas: #18151f;
+}
+
+/* Ocean */
+:root[data-look="ocean"]:not(.dark) {
+    --background: #f3f9fe;
+    --foreground: #0e1820;
+    --primary: #97d1ff;
+    --primary-foreground: #0e1820;
+    --primary-gradient: linear-gradient(100deg, #87caff, #c7e5ff);
+    --secondary: #e5f0f9;
+    --muted: #e3eef7;
+    --muted-foreground: #4f606d;
+    --accent: #e5f0f9;
+    --border: #d5e3ef;
+    --input: #e7f1f9;
+    --control: #748594;
+    --ring: #24608a;
+    --cat: #0e1820;
+    --cat-check: #87caff;
+    --cat-seam: #366284;
+    --logo-check: #87caff;
+    --field: linear-gradient(100deg, #123148 0%, #24608a 34%, #40adf8 74%, #cae7fe 100%);
+    --mist: radial-gradient(70rem 34rem at 92% -8rem, #d7ecff 0%, rgb(215 236 255 / 0) 70%), linear-gradient(#e4f2fe, #f3f9fe 30rem);
+    --glow: radial-gradient(75% 90% at 50% 118%, #cee8fe 0%, rgb(206 232 254 / 0) 100%);
+    --bar: linear-gradient(90deg, #123148, #2b73a5);
+    --doing: #97d1ff;
+    --spark: #40adf8;
+    --on-spark: #0e1820;
+    --field-phone: linear-gradient(174deg, #123148, #24608a calc(100% - 180px), #40adf8 calc(100% - 44px), #cae7fe 100%);
+    --dock: radial-gradient(9rem 5rem at 0% 100%, rgb(64 173 248 / 0.7), rgb(64 173 248 / 0)), rgb(15 27 37 / 0.93);
+    --dock-on: #c7e5ff;
+    --browser-app: #e4f2fe;
+    --browser-welcome: #123148;
+    --work: #24608a;
+    --work-dot: #24608a;
+    --work-fill: linear-gradient(135deg, #163851, #2b73a5);
+    --personal: #ede5fc;
+    --on-personal: #0e1820;
+    --personal-dot: #8b6cbf;
+    --personal-fill: linear-gradient(135deg, #ccb7f5, #ede5fc);
+    --school: #d0e9ff;
+    --on-school: #0e1820;
+    --school-dot: #2c8ccd;
+    --school-fill: linear-gradient(135deg, #74c2fd, #d0e9ff);
+    --on-ideas: #0e1820;
+}
+
+/* Ocean, dark */
+:root.dark[data-look="ocean"] {
+    --background: #091017;
+    --foreground: #f0f8ff;
+    --card: #111d26;
+    --popover: #17242f;
+    --primary: #97d1ff;
+    --primary-foreground: #0e1820;
+    --primary-gradient: linear-gradient(100deg, #87caff, #c7e5ff);
+    --secondary: #1f303e;
+    --muted: #1f303e;
+    --muted-foreground: #a0b6c9;
+    --accent: #233747;
+    --border: rgb(199 229 255 / 0.13);
+    --input: rgb(199 229 255 / 0.09);
+    --control: #72889b;
+    --ring: #bfe2ff;
+    --cat-eye: #0e1820;
+    --cat-check: #40adf8;
+    --cat-seam: #bfcfdc;
+    --logo-face: #0e1820;
+    --logo-check: #40adf8;
+    --field: linear-gradient(100deg, #091017 0%, #133044 34%, #245e87 76%, #3c97d8 100%);
+    --mist: radial-gradient(60rem 32rem at 92% -8rem, rgb(43 115 165 / 0.55) 0%, rgb(43 115 165 / 0) 70%), linear-gradient(#091017, #091017);
+    --glow: radial-gradient(75% 90% at 50% 118%, rgb(64 173 248 / 0.24) 0%, rgb(64 173 248 / 0) 100%);
+    --bar: linear-gradient(90deg, #40adf8, #c7e5ff);
+    --doing: #25608a;
+    --spark: #40adf8;
+    --on-spark: #0e1820;
+    --field-phone: linear-gradient(174deg, #091017, #133044 calc(100% - 180px), #245e87 calc(100% - 44px), #3c97d8 100%);
+    --dock: radial-gradient(9rem 5rem at 0% 100%, rgb(64 173 248 / 0.45), rgb(64 173 248 / 0)), rgb(31 48 62 / 0.93);
+    --dock-on: #c7e5ff;
+    --browser-app: #091017;
+    --browser-welcome: #091017;
+    --work: #24608a;
+    --work-dot: #53aef0;
+    --work-fill: linear-gradient(135deg, #1a4260, #2a6e9d);
+    --personal: #ede5fc;
+    --on-personal: #0e1820;
+    --personal-dot: #ccb7f5;
+    --personal-fill: linear-gradient(135deg, #ccb7f5, #ede5fc);
+    --school: #d0e9ff;
+    --on-school: #0e1820;
+    --school-dot: #97d1ff;
+    --school-fill: linear-gradient(135deg, #74c2fd, #d0e9ff);
+    --on-ideas: #0e1820;
+}
+
+/* Sakura */
+:root[data-look="sakura"]:not(.dark) {
+    --background: #fdf5f8;
+    --foreground: #1f1317;
+    --primary: #feb0c9;
+    --primary-foreground: #1f1317;
+    --primary-gradient: linear-gradient(100deg, #ffa3c2, #ffd4e1);
+    --secondary: #f8eaee;
+    --muted: #f6e8ec;
+    --muted-foreground: #6b575d;
+    --accent: #f8eaee;
+    --border: #eedbe1;
+    --input: #f8ecef;
+    --control: #927c83;
+    --ring: #81455b;
+    --cat: #1f1317;
+    --cat-check: #ffa3c2;
+    --cat-seam: #7e4d5d;
+    --logo-check: #ffa3c2;
+    --field: linear-gradient(100deg, #43222e 0%, #81455b 34%, #e87ca4 74%, #ffd6e2 100%);
+    --mist: radial-gradient(70rem 34rem at 92% -8rem, #ffe0e9 0%, rgb(255 224 233 / 0) 70%), linear-gradient(#fcebf0, #fdf5f8 30rem);
+    --glow: radial-gradient(75% 90% at 50% 118%, #ffd9e4 0%, rgb(255 217 228 / 0) 100%);
+    --bar: linear-gradient(90deg, #43222e, #9b526d);
+    --doing: #feb0c9;
+    --spark: #e87ca4;
+    --on-spark: #1f1317;
+    --field-phone: linear-gradient(174deg, #43222e, #81455b calc(100% - 180px), #e87ca4 calc(100% - 44px), #ffd6e2 100%);
+    --dock: radial-gradient(9rem 5rem at 0% 100%, rgb(232 124 164 / 0.7), rgb(232 124 164 / 0)), rgb(36 21 26 / 0.93);
+    --dock-on: #ffd4e1;
+    --browser-app: #fcebf0;
+    --browser-welcome: #43222e;
+    --work: #81455b;
+    --work-dot: #81455b;
+    --work-fill: linear-gradient(135deg, #4c2835, #9b526d);
+    --on-personal: #1f1317;
+    --school: #ffdae5;
+    --on-school: #1f1317;
+    --school-dot: #bf6385;
+    --school-fill: linear-gradient(135deg, #fe93b9, #ffdae5);
+    --on-ideas: #1f1317;
+}
+
+/* Sakura, dark */
+:root.dark[data-look="sakura"] {
+    --background: #160c0f;
+    --foreground: #fef4f7;
+    --card: #24171b;
+    --popover: #2d1d22;
+    --primary: #feb0c9;
+    --primary-foreground: #1f1317;
+    --primary-gradient: linear-gradient(100deg, #ffa3c2, #ffd4e1);
+    --secondary: #3c272e;
+    --muted: #3c272e;
+    --muted-foreground: #c6abb3;
+    --accent: #442d34;
+    --border: rgb(255 212 225 / 0.13);
+    --input: rgb(255 212 225 / 0.09);
+    --control: #987d85;
+    --ring: #ffcddc;
+    --cat-eye: #1f1317;
+    --cat-check: #e87ca4;
+    --cat-seam: #dac7cc;
+    --logo-face: #1f1317;
+    --logo-check: #e87ca4;
+    --field: linear-gradient(100deg, #160c0f 0%, #40222d 34%, #7f4459 76%, #ca6e8f 100%);
+    --mist: radial-gradient(60rem 32rem at 92% -8rem, rgb(155 82 109 / 0.55) 0%, rgb(155 82 109 / 0) 70%), linear-gradient(#160c0f, #160c0f);
+    --glow: radial-gradient(75% 90% at 50% 118%, rgb(232 124 164 / 0.24) 0%, rgb(232 124 164 / 0) 100%);
+    --bar: linear-gradient(90deg, #e87ca4, #ffd4e1);
+    --doing: #81455b;
+    --spark: #e87ca4;
+    --on-spark: #1f1317;
+    --field-phone: linear-gradient(174deg, #160c0f, #40222d calc(100% - 180px), #7f4459 calc(100% - 44px), #ca6e8f 100%);
+    --dock: radial-gradient(9rem 5rem at 0% 100%, rgb(232 124 164 / 0.45), rgb(232 124 164 / 0)), rgb(60 39 46 / 0.93);
+    --dock-on: #ffd4e1;
+    --browser-app: #160c0f;
+    --browser-welcome: #160c0f;
+    --work: #81455b;
+    --work-dot: #e384a5;
+    --work-fill: linear-gradient(135deg, #5a2f3e, #934f68);
+    --on-personal: #1f1317;
+    --school: #ffdae5;
+    --on-school: #1f1317;
+    --school-dot: #feb0c9;
+    --school-fill: linear-gradient(135deg, #fe93b9, #ffdae5);
+    --on-ideas: #1f1317;
+}
+
+/* Latte */
+:root[data-look="latte"]:not(.dark) {
+    --background: #fbf7f3;
+    --foreground: #1c1510;
+    --primary: #f9bb85;
+    --primary-foreground: #1c1510;
+    --primary-gradient: linear-gradient(100deg, #f5b278, #ffd9ba);
+    --secondary: #f4ede6;
+    --muted: #f2eae4;
+    --muted-foreground: #675b51;
+    --accent: #f4ede6;
+    --border: #e9dfd6;
+    --input: #f5eee8;
+    --control: #8d8076;
+    --ring: #765233;
+    --cat: #1c1510;
+    --cat-check: #f5b278;
+    --cat-seam: #73573f;
+    --logo-check: #f5b278;
+    --field: linear-gradient(100deg, #3d2a19 0%, #765233 34%, #d3955c 74%, #fedbbe 100%);
+    --mist: radial-gradient(70rem 34rem at 92% -8rem, #ffe4cd 0%, rgb(255 228 205 / 0) 70%), linear-gradient(#f8eee6, #fbf7f3 30rem);
+    --glow: radial-gradient(75% 90% at 50% 118%, #feddc2 0%, rgb(254 221 194 / 0) 100%);
+    --bar: linear-gradient(90deg, #3d2a19, #8d633d);
+    --doing: #f9bb85;
+    --spark: #d3955c;
+    --on-spark: #1c1510;
+    --field-phone: linear-gradient(174deg, #3d2a19, #765233 calc(100% - 180px), #d3955c calc(100% - 44px), #fedbbe 100%);
+    --dock: radial-gradient(9rem 5rem at 0% 100%, rgb(211 149 92 / 0.7), rgb(211 149 92 / 0)), rgb(33 24 17 / 0.93);
+    --dock-on: #ffd9ba;
+    --browser-app: #f8eee6;
+    --browser-welcome: #3d2a19;
+    --work: #765233;
+    --work-dot: #765233;
+    --work-fill: linear-gradient(135deg, #45301d, #8d633d);
+    --on-personal: #1c1510;
+    --school: #ffdfc4;
+    --on-school: #1c1510;
+    --school-dot: #ae7847;
+    --school-fill: linear-gradient(135deg, #eca96e, #ffdfc4);
+    --on-ideas: #1c1510;
+}
+
+/* Latte, dark */
+:root.dark[data-look="latte"] {
+    --background: #140e0a;
+    --foreground: #fcf6f1;
+    --card: #211a13;
+    --popover: #2a2119;
+    --primary: #f9bb85;
+    --primary-foreground: #1c1510;
+    --primary-gradient: linear-gradient(100deg, #f5b278, #ffd9ba);
+    --secondary: #382c21;
+    --muted: #382c21;
+    --muted-foreground: #c0b0a3;
+    --accent: #3f3226;
+    --border: rgb(255 217 186 / 0.13);
+    --input: rgb(255 217 186 / 0.09);
+    --control: #928275;
+    --ring: #fed4af;
+    --cat-eye: #1c1510;
+    --cat-check: #d3955c;
+    --cat-seam: #d6cac1;
+    --logo-face: #1c1510;
+    --logo-check: #d3955c;
+    --field: linear-gradient(100deg, #140e0a 0%, #3a2919 34%, #735132 76%, #b88352 100%);
+    --mist: radial-gradient(60rem 32rem at 92% -8rem, rgb(141 99 61 / 0.55) 0%, rgb(141 99 61 / 0) 70%), linear-gradient(#140e0a, #140e0a);
+    --glow: radial-gradient(75% 90% at 50% 118%, rgb(211 149 92 / 0.24) 0%, rgb(211 149 92 / 0) 100%);
+    --bar: linear-gradient(90deg, #d3955c, #ffd9ba);
+    --doing: #765333;
+    --spark: #d3955c;
+    --on-spark: #1c1510;
+    --field-phone: linear-gradient(174deg, #140e0a, #3a2919 calc(100% - 180px), #735132 calc(100% - 44px), #b88352 100%);
+    --dock: radial-gradient(9rem 5rem at 0% 100%, rgb(211 149 92 / 0.45), rgb(211 149 92 / 0)), rgb(56 44 33 / 0.93);
+    --dock-on: #ffd9ba;
+    --browser-app: #140e0a;
+    --browser-welcome: #140e0a;
+    --work: #765233;
+    --work-dot: #d09867;
+    --work-fill: linear-gradient(135deg, #513923, #865e3a);
+    --on-personal: #1c1510;
+    --school: #ffdfc4;
+    --on-school: #1c1510;
+    --school-dot: #f9bb85;
+    --school-fill: linear-gradient(135deg, #eca96e, #ffdfc4);
+    --on-ideas: #1c1510;
+}
+
+/* Black & white. Only late and urgent things stay red, so they can't be missed. */
+:root[data-look="mono"]:not(.dark) {
+    --background: #fafafa;
+    --foreground: #0a0a0a;
+    --primary: #111111;
+    --primary-foreground: #ffffff;
+    --primary-gradient: linear-gradient(#111111, #111111);
+    --secondary: #eeeeee;
+    --muted: #ebebeb;
+    --accent: #eeeeee;
+    --border: #dcdcdc;
+    --input: #f0f0f0;
+    --control: #7a7a7a;
+    --ring: #111111;
+    --muted-foreground: #5a5a5a;
+    --cat: #0a0a0a;
+    --cat-eye: #ffffff;
+    --cat-check: #ffffff;
+    --cat-seam: #5a5a5a;
+    --logo-face: #ffffff;
+    --logo-check: #ffffff;
+    --field: linear-gradient(100deg, #0a0a0a 0%, #262626 34%, #8f8f8f 74%, #ececec 100%);
+    --field-phone: linear-gradient(174deg, #0a0a0a, #262626 calc(100% - 180px), #8f8f8f calc(100% - 44px), #ececec 100%);
+    --mist: linear-gradient(#ffffff, #fafafa 30rem);
+    --glow: linear-gradient(transparent, transparent);
+    --bar: linear-gradient(90deg, #0a0a0a, #3a3a3a);
+    --doing: #a8a8a8;
+    --spark: #0a0a0a;
+    --on-spark: #0a0a0a;
+    --dock: linear-gradient(rgb(17 17 17 / 0.95), rgb(17 17 17 / 0.95));
+    --dock-on: #ffffff;
+    --browser-app: #ffffff;
+    --browser-welcome: #0a0a0a;
+    --work: #111111;
+    --work-dot: #111111;
+    --work-fill: linear-gradient(135deg, #0a0a0a, #383838);
+    --personal: #e4e4e4;
+    --personal-dot: #555555;
+    --personal-fill: linear-gradient(135deg, #d6d6d6, #eeeeee);
+    --school: #c4c4c4;
+    --school-dot: #6e6e6e;
+    --school-fill: linear-gradient(135deg, #b4b4b4, #d2d2d2);
+    --ideas: #f3f3f3;
+    --ideas-dot: #858585;
+    --ideas-fill: linear-gradient(135deg, #ececec, #fafafa);
+    --on-personal: #0a0a0a;
+    --on-school: #0a0a0a;
+    --on-ideas: #0a0a0a;
+}
+
+/* Black & white, dark */
+:root.dark[data-look="mono"] {
+    --on-spark: #0a0a0a;
+    --personal: #e4e4e4;
+    --personal-dot: #cfcfcf;
+    --personal-fill: linear-gradient(135deg, #d6d6d6, #eeeeee);
+    --school: #c4c4c4;
+    --school-dot: #a8a8a8;
+    --school-fill: linear-gradient(135deg, #b4b4b4, #d2d2d2);
+    --ideas: #f3f3f3;
+    --ideas-dot: #8c8c8c;
+    --ideas-fill: linear-gradient(135deg, #ececec, #fafafa);
+    --on-personal: #0a0a0a;
+    --on-school: #0a0a0a;
+    --on-ideas: #0a0a0a;
+    --background: #0a0a0a;
+    --foreground: #f5f5f5;
+    --card: #161616;
+    --popover: #1c1c1c;
+    --primary: #f5f5f5;
+    --secondary: #2a2a2a;
+    --muted: #2a2a2a;
+    --accent: #333333;
+    --border: rgb(255 255 255 / 0.14);
+    --input: rgb(255 255 255 / 0.08);
+    --control: #8a8a8a;
+    --ring: #ffffff;
+    --primary-foreground: #0a0a0a;
+    --primary-gradient: linear-gradient(#f5f5f5, #f5f5f5);
+    --muted-foreground: #adadad;
+    --cat: #fafafa;
+    --cat-eye: #0a0a0a;
+    --cat-check: #0a0a0a;
+    --cat-seam: #c8c8c8;
+    --logo-face: #0a0a0a;
+    --logo-check: #0a0a0a;
+    --field: linear-gradient(100deg, #0a0a0a 0%, #1c1c1c 34%, #3d3d3d 76%, #5c5c5c 100%);
+    --field-phone: linear-gradient(174deg, #0a0a0a, #1c1c1c calc(100% - 180px), #3d3d3d calc(100% - 44px), #5c5c5c 100%);
+    --mist: linear-gradient(#0a0a0a, #0a0a0a);
+    --glow: linear-gradient(transparent, transparent);
+    --bar: linear-gradient(90deg, #ffffff, #d4d4d4);
+    --doing: #6b6b6b;
+    --spark: #f5f5f5;
+    --dock: linear-gradient(rgb(42 42 42 / 0.95), rgb(42 42 42 / 0.95));
+    --browser-app: #0a0a0a;
+    --browser-welcome: #0a0a0a;
+    --work: #3a3a3a;
+    --work-fill: linear-gradient(135deg, #2e2e2e, #4a4a4a);
+    --work-dot: #ffffff;
+}
+
+:root[data-look="mono"] .welcome .logo { --logo-face: #0a0a0a; --logo-check: #0a0a0a; }
+
+/* ---------- The small cats in the Appearance menu ---------- */
+.look-art[data-tile="mint"] { --tile: #63e6b2; --cat: #0c1a16; --cat-eye: #f6f8f4; --cat-check: #63e6b2; }
+.look-art[data-tile="mono"] { --tile: #ffffff; --cat: #0a0a0a; --cat-eye: #ffffff; --cat-check: #ffffff; }
+.look-art[data-tile="ube"] { --tile: #d3bcfe; --cat: #18151f; --cat-eye: #f8f8f6; --cat-check: #d3bcfe; }
+.look-art[data-tile="ocean"] { --tile: #97d1ff; --cat: #0e1820; --cat-eye: #f8f8f6; --cat-check: #97d1ff; }
+.look-art[data-tile="sakura"] { --tile: #feb0c9; --cat: #1f1317; --cat-eye: #f8f8f6; --cat-check: #feb0c9; }
+.look-art[data-tile="latte"] { --tile: #f9bb85; --cat: #1c1510; --cat-eye: #f8f8f6; --cat-check: #f9bb85; }

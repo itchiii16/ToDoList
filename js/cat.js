@@ -1,5 +1,5 @@
 /*
- * The TDL cat. The movement itself is in css/style.css ("The cat, moving").
+ * Inky the cat. The movement itself is in css/style.css ("The cat, moving").
  * This file decides its mood and where it looks.
  */
 const cats = {
@@ -84,13 +84,13 @@ const cats = {
         this.all.forEach((cat) => {
             const box = cat.getBoundingClientRect();
             if (!box.width) return;
-            // The eye sits about 64% across and 24% down the drawing.
-            const dx = x - (box.left + box.width * 0.64);
-            const dy = y - (box.top + box.height * 0.24);
+            // The eye sits about 62% across and 31% down the drawing.
+            const dx = x - (box.left + box.width * 0.62);
+            const dy = y - (box.top + box.height * 0.31);
             const distance = Math.hypot(dx, dy) || 1;
             const pull = Math.min(1, distance / 120);
-            cat.style.setProperty("--look-x", ((dx / distance) * pull * 4.5).toFixed(2));
-            cat.style.setProperty("--look-y", ((dy / distance) * pull * 1.6).toFixed(2));
+            cat.style.setProperty("--look-x", ((dx / distance) * pull * 6).toFixed(2));
+            cat.style.setProperty("--look-y", ((dy / distance) * pull * 4).toFixed(2));
         });
     },
 

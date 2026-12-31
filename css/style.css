@@ -1,13 +1,13 @@
-/* The TDL app: layout, category colours and the cat. Buttons, inputs, menus and so on live in ui.css. */
+/* Inky: layout, category colours and the cat. Buttons, inputs, menus and so on live in ui.css. */
 
 /* ---------- Gradients and category colours ---------- */
 :root {
     --cat: #0c1a16;
-    --iris: #8ff5cb;
-    --lid: #0c1a16;         /* eyelid crease and pupil, same as the fur */
-    --lines: #8ff5cb;
-    --nose: #4fe0a6;
-    --blush: #22c08b;       /* cheeks and inner ears */
+    --cat-eye: #f6f8f4;      /* eye and mouth */
+    --cat-check: #4fe0a6;    /* the wink, cheeks and toes */
+    --cat-seam: #2c6b57;     /* the soft line around her face */
+    --logo-face: #f6f8f4;
+    --logo-check: #4fe0a6;
     --field: linear-gradient(100deg, #05372b 0%, #0a6b52 34%, #22c08b 74%, #a4f7d8 100%);      /* welcome page */
     --on-field: #ffffff;
 
@@ -16,6 +16,14 @@
     /* Mint light rising from the bottom of a card */
     --glow: radial-gradient(75% 90% at 50% 118%, #a9f8d9 0%, rgb(169 248 217 / 0) 100%);
     --bar: linear-gradient(90deg, #05372b, #12805f);
+    --doing: #63e6b2;        /* the "in progress" part of the bar */
+    --spark: #22c08b;        /* hearts, and the wink in the welcome logo */
+    --on-spark: #0c1a16;     /* the rest of the face in the welcome logo */
+    --field-phone: linear-gradient(174deg, #05372b, #0a6b52 calc(100% - 180px), #22c08b calc(100% - 44px), #a4f7d8 100%);
+    --dock: radial-gradient(9rem 5rem at 0% 100%, rgb(34 192 139 / 0.7), rgb(34 192 139 / 0)), rgb(12 30 24 / 0.93);
+    --dock-on: #9ff6d6;      /* the chosen button in the phone's bottom bar */
+    --browser-app: #e2f5ef;       /* the browser's own bar on phones */
+    --browser-welcome: #05372b;
 
     --work: #0a6b52;       --on-work: #ffffff;      --work-dot: #0a6b52;
     --work-fill: linear-gradient(135deg, #063f32, #12805f);
@@ -29,16 +37,21 @@
     --urgent-fill: linear-gradient(135deg, #b3232f, #d63d45);
 }
 :root.dark {
-    --cat: url(#cat-mint) #63e6b2;
-    --iris: #ffffff;
-    --lid: #0c1a16;
-    --lines: #0c1a16;
-    --nose: #0a6b52;
-    --blush: #22c08b;
+    --cat: #f6f8f4;          /* she turns white in dark mode, like on the dark icon */
+    --cat-eye: #0c1a16;
+    --cat-check: #22c08b;
+    --cat-seam: #bfd2c8;
+    --logo-face: #0c1a16;
+    --logo-check: #22c08b;
     --field: linear-gradient(100deg, #07120f 0%, #0a3529 34%, #10694f 76%, #23a87c 100%);
     --mist: radial-gradient(60rem 32rem at 92% -8rem, rgb(18 128 95 / 0.55) 0%, rgb(18 128 95 / 0) 70%), linear-gradient(#07120f, #07120f);
     --glow: radial-gradient(75% 90% at 50% 118%, rgb(34 192 139 / 0.24) 0%, rgb(34 192 139 / 0) 100%);
     --bar: linear-gradient(90deg, #22c08b, #9ff6d6);
+    --doing: #136b50;
+    --field-phone: linear-gradient(174deg, #07120f, #0a3529 calc(100% - 180px), #10694f calc(100% - 44px), #23a87c 100%);
+    --dock: radial-gradient(9rem 5rem at 0% 100%, rgb(34 192 139 / 0.45), rgb(34 192 139 / 0)), rgb(27 52 44 / 0.93);
+    --browser-app: #07120f;
+    --browser-welcome: #07120f;
 
     --work-dot: #3fbf93;
     --work-fill: linear-gradient(135deg, #0a4a39, #137a5b);
@@ -67,9 +80,10 @@
 
 .topbar { display: flex; align-items: center; justify-content: space-between; padding-top: calc(16px + env(safe-area-inset-top)); }
 .topbar-end { display: flex; align-items: center; gap: 8px; min-width: 0; text-align: right; }
-.topbar .theme-btn { margin-right: -8px; }
-.topbar .theme-btn .icon { width: 20px; height: 20px; }
-.wordmark { display: inline-flex; align-items: center; gap: 10px; padding: 2px 6px; margin-left: -6px; border: 0; border-radius: 10px; background: none; font-size: 1.5rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.03em; }
+.topbar .look-btn { margin-right: -8px; }
+.topbar .look-btn .icon { width: 20px; height: 20px; }
+.wordmark { display: inline-flex; align-items: center; padding: 2px 6px; margin-left: -6px; border: 0; border-radius: 14px; background: none; color: inherit; }
+.logo { display: block; height: 58px; width: auto; aspect-ratio: 436 / 304; }
 .today { color: var(--muted-foreground); font-size: 0.9375rem; font-weight: 500; }
 .icon-sun, .dark .icon-moon { display: none; }
 .dark .icon-sun { display: block; }
@@ -85,17 +99,16 @@
     overflow: visible;
     view-transition-name: cat;
 }
-.iris { fill: var(--iris); }
-.lid { fill: none; stroke: var(--lid); stroke-width: 2.8; }
-.pupil { fill: var(--lid); }
-.glint { fill: #ffffff; }
-.nose { fill: var(--nose); }
-.blush { fill: var(--blush); }
-.ear { fill: none; stroke: var(--blush); stroke-width: 3.4; }
-.lines { fill: none; stroke: var(--lines); stroke-width: 3.8; }
-.lines.mouth { stroke-width: 2.3; }
-.cat :is(.lid, .ear, .lines, .zed) { stroke-linecap: round; stroke-linejoin: round; }
-.hearts { fill: var(--blush); }
+.eye { fill: var(--cat-eye); }
+.check { fill: none; stroke: var(--cat-check); stroke-width: 11.5; }
+.blush { fill: var(--cat-check); opacity: 0.55; }
+.lines { fill: none; stroke: var(--cat-eye); stroke-width: 8.5; }
+.lines.mouth { stroke-width: 5; }
+.lines.toes { stroke: var(--cat-check); stroke-width: 3.6; }
+.limb { fill: none; stroke: var(--cat); stroke-width: 32; }
+.seam { fill: none; stroke: var(--cat-seam); stroke-width: 5; }
+.cat :is(.check, .lines, .limb, .seam, .zed) { stroke-linecap: round; stroke-linejoin: round; }
+.hearts { fill: var(--spark); }
 .cat-large .hearts { fill: #ffffff; }
 .zeds { fill: none; stroke: var(--ring); stroke-width: 2.6; }
 
@@ -107,9 +120,9 @@
 .cat-breath { transform-origin: 240px 233px; animation: breathe 4.6s ease-in-out infinite alternate; }
 .cat-nod { transform-origin: 292px 205px; animation: nod 4.6s ease-in-out infinite alternate; }
 .cat-head { transform-origin: 292px 205px; transition: transform 320ms var(--ease-out); }
-.cat-arm { transform-origin: 256px 228px; animation: dangle 5.4s ease-in-out infinite alternate; }
-.tail { transform-origin: 50px 222px; animation: sway 3.8s ease-in-out infinite alternate; }
-.eye-open { transform-origin: 301px 158px; animation: blink 5.2s linear infinite; }
+.cat-arm { transform-origin: 376px 220px; animation: dangle 5.4s ease-in-out infinite alternate; }
+.tail { transform-origin: 70px 205px; animation: sway 3.8s ease-in-out infinite alternate; }
+.eye-open { transform-origin: -39px 16px; animation: blink 5.2s linear infinite; }
 .gaze { transform: translate(calc(var(--look-x, 0) * 1px), calc(var(--look-y, 0) * 1px)); transition: transform 180ms var(--ease-out); }
 .cat :is(.eye-happy, .eye-sleep) { visibility: hidden; }
 
@@ -120,7 +133,7 @@
 @keyframes blink { 0%, 93%, 98%, 100% { transform: none; } 95%, 96% { transform: scaleY(0.08); } }
 
 /* Happy: a task is done, or someone petted it */
-.cat[data-mood="happy"] .eye-open { visibility: hidden; }
+.cat[data-mood="happy"] :is(.eye-open, .check) { visibility: hidden; }
 .cat[data-mood="happy"] .eye-happy { visibility: visible; }
 .cat[data-mood="happy"] .cat-head { transform: translateY(-2.5px) rotate(-2.2deg); }
 .cat[data-mood="happy"] .tail { animation: wag 480ms ease-in-out 3; }
@@ -133,7 +146,7 @@
 @keyframes float-up { from { opacity: 0; transform: translateY(26px) scale(0.6); } 25% { opacity: 1; } 60% { opacity: 1; } to { opacity: 0; transform: translateY(-16px); } }
 
 /* Asleep: everything on the list is done */
-.cat[data-mood="sleep"] .eye-open { visibility: hidden; }
+.cat[data-mood="sleep"] :is(.eye-open, .check) { visibility: hidden; }
 .cat[data-mood="sleep"] .eye-sleep { visibility: visible; }
 .cat[data-mood="sleep"] .cat-head { transform: translateY(3px) rotate(2.5deg); }
 .cat[data-mood="sleep"] :is(.cat-breath, .cat-nod) { animation-duration: 3.4s; }
@@ -158,7 +171,7 @@
 .cat[data-mood="hello"] .hearts > g { animation: float-up 1.3s var(--ease-out) 300ms both; }
 .cat[data-mood="hello"] .hearts > g:nth-child(2) { animation-delay: 420ms; }
 .cat[data-mood="hello"] .hearts > g:nth-child(3) { animation-delay: 560ms; }
-@keyframes wave { 0%, 100% { transform: none; } 20%, 52% { transform: rotate(-62deg); } 36%, 68% { transform: rotate(-36deg); } 82% { transform: rotate(-56deg); } }
+@keyframes wave { 0%, 100% { transform: none; } 20%, 52% { transform: rotate(-104deg); } 36%, 68% { transform: rotate(-66deg); } 82% { transform: rotate(-98deg); } }
 
 /* Already snoring when you arrive */
 .cat-large .zeds { transform: translate(-14px, 8px); }
@@ -187,8 +200,9 @@
 /* ---------- Welcome ---------- */
 .welcome { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; background: var(--field); }
 .welcome .topbar { color: var(--on-field); }
-.welcome .theme-btn { color: #0c1a16; }
-.dark .welcome .theme-btn { color: #ffffff; }
+.welcome .logo { height: 76px; --logo-face: var(--on-spark); --logo-check: var(--spark); }
+.welcome .look-btn { color: #0c1a16; }
+.dark .welcome .look-btn { color: #ffffff; }
 .welcome-main { flex: 1; display: flex; flex-direction: column; }
 .welcome-top { flex: 1 0 auto; display: flex; align-items: flex-end; padding-top: 32px; padding-bottom: 48px; color: var(--on-field); }
 .welcome h1 { max-width: 6.2em; font-size: clamp(2.75rem, 7vw, 5.75rem); font-weight: 800; letter-spacing: -0.045em; line-height: 0.98; text-wrap: balance; }
@@ -250,8 +264,7 @@
 .progress-block { width: calc(100% - var(--cat-width) - 36px); }
 .progress-label { margin-bottom: 8px; font-size: 0.9375rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .progress-done { background: var(--bar); }
-.progress-doing { background: var(--primary); }
-.dark .progress-doing { background: #136b50; }
+.progress-doing { background: var(--doing); }
 
 .add-form { --h: 40px; display: grid; grid-template-columns: minmax(0, 1fr) 158px 144px auto; gap: 8px; margin-top: 40px; }
 
@@ -358,7 +371,7 @@
 
     .app .topbar { max-width: 640px; }
     .columns { display: block; max-width: 640px; margin-top: 12px; }
-    .tabs-list, .categories, .add-form { display: none; }
+    .side .tabs-list, .categories, .add-form { display: none; }
     .category-pill { display: block; }
 
     .side { display: none; }
@@ -403,18 +416,17 @@
         gap: 6px;
         padding: 7px;
         border-radius: 999px;
-        background: radial-gradient(9rem 5rem at 0% 100%, rgb(34 192 139 / 0.7), rgb(34 192 139 / 0)), rgb(12 30 24 / 0.93);
+        background: var(--dock);
         -webkit-backdrop-filter: blur(20px) saturate(1.6);
         backdrop-filter: blur(20px) saturate(1.6);
         color: #ffffff;
         box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 10px 28px rgb(0 0 0 / 0.26);
         transform: translateX(-50%);
     }
-    .dark .dock { background: radial-gradient(9rem 5rem at 0% 100%, rgb(34 192 139 / 0.45), rgb(34 192 139 / 0)), rgb(27 52 44 / 0.93); }
     .dock button { display: grid; place-items: center; width: 54px; height: 50px; padding: 0; border: 1px solid transparent; border-radius: 999px; background: transparent; transition: transform 140ms var(--ease-out), background-color 140ms ease; }
     .dock .icon { width: 22px; height: 22px; }
     .dock button:active { transform: scale(0.94); }
-    .dock [aria-current="page"] { background: rgb(255 255 255 / 0.16); color: #9ff6d6; }
+    .dock [aria-current="page"] { background: rgb(255 255 255 / 0.16); color: var(--dock-on); }
     .dock .dock-add { width: 60px; background: var(--primary-gradient) border-box; color: var(--primary-foreground); }
     .dock .dock-add .icon { width: 24px; height: 24px; }
     .dock :focus-visible { border-color: #ffffff; box-shadow: 0 0 0 2px #ffffff; }
@@ -429,9 +441,8 @@
     /* On a phone the gradient belongs to the headline, so the white words always sit on the dark part. */
     .welcome { background: var(--card); isolation: isolate; overflow-x: clip; }
     .welcome-top { position: relative; }
-    .welcome-top::before { content: ""; position: absolute; z-index: -1; inset: -120px 0 0; background: linear-gradient(174deg, #05372b, #0a6b52 calc(100% - 180px), #22c08b calc(100% - 44px), #a4f7d8 100%); }
-    .dark .welcome-top::before { background: linear-gradient(174deg, #07120f, #0a3529 calc(100% - 180px), #10694f calc(100% - 44px), #23a87c 100%); }
-    .welcome .theme-btn { color: #ffffff; }
+    .welcome-top::before { content: ""; position: absolute; z-index: -1; inset: -120px 0 0; background: var(--field-phone); }
+    .welcome .look-btn { color: #ffffff; }
     .welcome-top { padding-top: 16px; padding-bottom: 104px; }
     .welcome h1 { font-size: clamp(2.5rem, 13.5vw, 4rem); }
     .welcome-grid { --cat-width: min(270px, 74vw); padding-top: calc(var(--cat-width) * 0.357 + 16px); }
