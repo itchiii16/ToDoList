@@ -1,0 +1,19 @@
+{"skill": "97be1c24.072946d0", "harness": "1.1", 
+ "name": "Inky To-Do",
+ "prompt": "Make Inky, my to-do list app with the black cat, a widget: tick tasks off, see how many are left, in iPhone style with the iPhone font, and the same six colors",
+ "look": {
+  "level": 4,
+  "style": "Cat on the bar",
+  "idea": "Which tasks are still left to do",
+  "hero": "The cat on a bar that fills",
+  "archetype": "level",
+  "palette": "white card, black cat, deep green accent",
+  "type": "default (SF Pro), count bold, rows 15 regular"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "input": true,
+ "connector": null,
+ "updates": []
+}
