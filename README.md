@@ -12,6 +12,10 @@
   <p align="center">
     A to-do list with a cat on it, built with vanilla JavaScript.
   </p>
+
+  <p align="center">
+    <a href="CHANGELOG.md">Version 2.2.0</a>
+  </p>
 </div>
 
 ![The Inky app](docs/screenshot.png)

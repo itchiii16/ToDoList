@@ -493,6 +493,7 @@ legend.label { margin-bottom: 8px; }
 .look-popover legend { margin-bottom: 8px; color: var(--muted-foreground); font-size: 0.875rem; font-weight: 500; }
 .look-popover fieldset + fieldset { margin-top: 18px; }
 .look-popover .tabs-list { height: calc(var(--h) + 8px); }
+.app-version { margin-top: 18px; color: var(--muted-foreground); font-size: 0.875rem; text-align: center; }
 .tabs-trigger:has(input) { position: relative; cursor: pointer; }
 .tabs-trigger input, .look input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
 .tabs-trigger:has(input:checked) { background: var(--card); color: var(--foreground); box-shadow: var(--shadow-sm); }
