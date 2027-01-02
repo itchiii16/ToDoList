@@ -8,11 +8,12 @@ An iPhone Home Screen and Lock Screen widget for Inky, in Apple's own style.
 - Six colors, the same ones as in the app, each in light and dark.
 - Choose the tasks and the color in **Edit Widget**.
 
+To put it on your phone, follow the steps in [Put Inky on Your Phone](../README.md#-put-inky-on-your-phone).
+
 ## Good to know
 
 - It runs inside the Claude app (iOS 26.4 or later). It is not part of the website, so opening the site does not install it.
 - It keeps its own short list. It can't read the tasks on the website, because those are saved only in your browser.
-- On any phone, you can still put the website on your Home Screen: in Safari, tap **Share**, then **Add to Home Screen**.
 
 ## Files
 

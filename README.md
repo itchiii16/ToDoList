@@ -67,6 +67,31 @@ To run this project locally, you don't need to install anything complex. It runs
 3.  **Open `index.html`** in your browser.
     * *Recommended:* Use the "Live Server" extension in VS Code for the best experience.
 
+## 📱 Put Inky on Your Phone
+
+### The widget (iPhone and iPad)
+
+![The Inky widget in small, medium and large, and in dark mode](widget/preview.png)
+
+Tick off tasks right on your Home Screen. You need the **newest Claude app** and **iOS 26.4 or later**, because the widget runs inside Claude.
+
+1.  **Get the widget.** Download [`widget.js`](widget/widget.js) and [`widget.json`](widget/widget.json). In the Claude app, start a chat, attach both files and ask: *"Make this my iPhone widget."*
+2.  **Add it to your Home Screen.** Touch and hold an empty spot, tap **Edit**, then **Add Widget**. Choose **Claude**, then **Widgets**, pick a size and add it.
+3.  **Choose Inky.** Touch and hold the new widget, tap **Edit Widget**, and choose **Inky To-Do**.
+4.  **Add your tasks.** In **Edit Widget**, type them in **Text** with commas between them, like `Finish thesis, Buy cat food, Pay bills` (up to 100 characters).
+5.  **Pick a color.** In **Edit Widget**, tap **Option** and choose one of the six looks.
+
+**For the Lock Screen:** touch and hold the Lock Screen, tap **Customize**, add **Widgets** from Claude, then tap it to choose Inky.
+
+The widget keeps its own short list. It can't show the tasks from the website, because those are saved only in your browser.
+
+### The app icon (any phone)
+
+Open [Inky](https://itchiii16.github.io/ToDoList/) in your phone's browser:
+
+* **iPhone:** In Safari, tap **Share**, then **Add to Home Screen**.
+* **Android:** In Chrome, open the **⋮** menu, then tap **Add to Home screen**.
+
 ## 📂 Project Structure
 
 ```text
@@ -87,5 +112,6 @@ ToDoList/
 ├── docs/
 │   └── screenshot.png  # The picture above
 ├── licenses/           # Lucide and shadcn/ui licences
+├── widget/             # The iPhone widget
 └── README.md
 ```
