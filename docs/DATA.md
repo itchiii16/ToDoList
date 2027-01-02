@@ -47,4 +47,4 @@ Everything is kept in the browser's Local Storage. There is no account or server
 
 Open Inky in a computer browser, press F12, and find **Local Storage** under **Application** (Chrome and Edge) or **Storage** (Firefox).
 
-The code for this is under `STORAGE`, `APPEARANCE` and `CHANGING TASKS` in `js/script.js`. If you change what is saved, update this page too.
+The code for this is under `STORAGE`, `APPEARANCE` and `CHANGING TASKS` in `js/script.js`. If you change what is saved, update this page and `privacy.html` too.

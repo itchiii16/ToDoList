@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Terms - Inky</title>
+    <meta name="description" content="The simple rules for using Inky, and who owns what.">
+    <meta name="theme-color" content="#d3f8e8">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="assets/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/ui.css?v=8">
+    <link rel="stylesheet" href="css/style.css?v=8">
+    <link rel="stylesheet" href="css/themes.css?v=8">
+    <script>
+        // Set the look before the first paint so it never flashes the wrong colours.
+        (function () {
+            var root = document.documentElement, mode = null, look = null;
+            try { mode = localStorage.getItem("theme"); look = localStorage.getItem("look"); } catch (e) {}
+            root.classList.toggle("dark", mode ? mode === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+            if (/^(mono|ube|ocean|sakura|latte)$/.test(look)) root.dataset.look = look;
+        })();
+    </script>
+</head>
+<body class="legal">
+
+    <header class="topbar wrap">
+        <a class="legal-logo" href="index.html" aria-label="Inky, back to the app">
+            <img class="on-light" src="assets/logo/logo.svg" alt="" width="109" height="76">
+            <img class="on-dark" src="assets/logo/logo-dark.svg" alt="" width="109" height="76">
+        </a>
+        <a class="btn btn-secondary" href="index.html">Back to Inky</a>
+    </header>
+
+    <main class="wrap">
+        <h1>Terms</h1>
+        <p class="muted">Last updated 2 January 2027</p>
+        <p class="lead">Inky is free to use. By using it, you agree to these terms.</p>
+
+        <h2>Your tasks</h2>
+        <p>What you write in Inky is yours. It is saved only in your browser, with no backup, so clearing your browser's data deletes it. Keep a copy of anything important somewhere else.</p>
+
+        <h2>No promises</h2>
+        <p>I do my best, but Inky comes as it is. It may have bugs, change, or stop working. It doesn't send reminders, so please don't rely on it where missing something could hurt someone, such as taking medicine.</p>
+        <p>As far as the law allows, I'm not responsible for lost tasks, missed deadlines or other losses from using Inky.</p>
+
+        <h2>Using it fairly</h2>
+        <p>Please don't use Inky to break the law, and don't try to damage it or make it worse for other people.</p>
+
+        <h2>Copyright</h2>
+        <p>&copy; 2025-2027 Kathleen G. All rights reserved. This covers Inky's name, logo, cat, design and code.</p>
+        <p>You're welcome to read the <a href="https://github.com/itchiii16/inky">code on GitHub</a> and to fork it to suggest changes. For anything else, please ask me first.</p>
+        <p>Some parts belong to other people and keep their own licenses: <a href="licenses/lucide-LICENSE.txt">Lucide icons</a>, <a href="licenses/shadcn-ui-LICENSE.txt">shadcn/ui</a> and the <a href="assets/fonts/inter-LICENSE.txt">Inter font</a>.</p>
+
+        <h2>Changes and questions</h2>
+        <p>If these terms change, the date at the top changes too. For questions, <a href="https://github.com/itchiii16/inky/issues">open an issue on GitHub</a>.</p>
+    </main>
+
+    <footer class="footer wrap">
+        <small>&copy; 2025-2027 Kathleen G.</small>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html" aria-current="page">Terms</a>
+    </footer>
+
+</body>
+</html>

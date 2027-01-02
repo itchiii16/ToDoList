@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Privacy - Inky</title>
+    <meta name="description" content="How Inky handles your tasks: they stay in your browser and are never sent anywhere.">
+    <meta name="theme-color" content="#d3f8e8">
+    <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" media="(prefers-color-scheme: light)">
+    <link rel="icon" href="assets/icons/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/ui.css?v=8">
+    <link rel="stylesheet" href="css/style.css?v=8">
+    <link rel="stylesheet" href="css/themes.css?v=8">
+    <script>
+        // Set the look before the first paint so it never flashes the wrong colours.
+        (function () {
+            var root = document.documentElement, mode = null, look = null;
+            try { mode = localStorage.getItem("theme"); look = localStorage.getItem("look"); } catch (e) {}
+            root.classList.toggle("dark", mode ? mode === "dark" : matchMedia("(prefers-color-scheme: dark)").matches);
+            if (/^(mono|ube|ocean|sakura|latte)$/.test(look)) root.dataset.look = look;
+        })();
+    </script>
+</head>
+<body class="legal">
+
+    <header class="topbar wrap">
+        <a class="legal-logo" href="index.html" aria-label="Inky, back to the app">
+            <img class="on-light" src="assets/logo/logo.svg" alt="" width="109" height="76">
+            <img class="on-dark" src="assets/logo/logo-dark.svg" alt="" width="109" height="76">
+        </a>
+        <a class="btn btn-secondary" href="index.html">Back to Inky</a>
+    </header>
+
+    <main class="wrap">
+        <h1>Privacy</h1>
+        <p class="muted">Last updated 2 January 2027</p>
+        <p class="lead">Your tasks stay in your browser. They are never sent to me or to anyone else.</p>
+
+        <h2>What Inky saves</h2>
+        <p>Inky keeps these things in your browser's storage, on your own device:</p>
+        <ul>
+            <li>Your tasks, with their categories, dates and times</li>
+            <li>The last 8 things you did in the app</li>
+            <li>Your name, if you typed one</li>
+            <li>The look you picked</li>
+        </ul>
+        <p>There are no accounts, cookies, ads, analytics or trackers.</p>
+
+        <h2>Who can see your tasks</h2>
+        <p>Anyone who opens Inky in the same browser on your device can see them. Please don't keep passwords or other secrets in your list.</p>
+
+        <h2>The website</h2>
+        <p>Inky is hosted on GitHub Pages. When you visit, GitHub records your IP address to keep its service secure. I can't see it. You can read more in <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>.</p>
+
+        <h2>The iPhone widget</h2>
+        <p>The widget is separate from the website. It runs inside the Claude app and keeps its own short list there, so <a href="https://www.anthropic.com/legal/privacy">Anthropic's privacy policy</a> covers what you type in it.</p>
+
+        <h2>Deleting your data</h2>
+        <p>You can delete tasks in the app. To remove everything, clear the data for <strong>itchiii16.github.io</strong> in your browser's settings. There is no other copy, so it can't be brought back.</p>
+
+        <h2>Changes and questions</h2>
+        <p>If this page changes, the date at the top changes too. For questions, <a href="https://github.com/itchiii16/inky/issues">open an issue on GitHub</a>. Issues are public, so please leave out anything private.</p>
+    </main>
+
+    <footer class="footer wrap">
+        <small>&copy; 2025-2027 Kathleen G.</small>
+        <a href="privacy.html" aria-current="page">Privacy</a>
+        <a href="terms.html">Terms</a>
+    </footer>
+
+</body>
+</html>

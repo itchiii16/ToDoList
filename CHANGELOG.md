@@ -4,6 +4,11 @@ The main changes to Inky, newest first.
 
 The first number goes up for a big redesign, the second for something new, and the third for small fixes.
 
+## 2.3.0 - 2 January 2027
+
+- Added the Privacy and Terms pages, with a copyright line at the bottom of the app.
+- Renamed the repository and the link from ToDoList to inky.
+
 ## 2.2.0 - 2 January 2027
 
 - Added the iPhone widget, in the `widget` folder.

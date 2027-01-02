@@ -14,7 +14,7 @@
   </p>
 
   <p align="center">
-    <a href="CHANGELOG.md">Version 2.2.0</a>
+    <a href="CHANGELOG.md">Version 2.3.0</a>
   </p>
 </div>
 
@@ -97,6 +97,8 @@ Open [Inky](https://itchiii16.github.io/inky/) in your phone's browser:
 ```text
 inky/
 ├── index.html          # Welcome page, the app, and the icons
+├── privacy.html        # Privacy page
+├── terms.html          # Terms and copyright page
 ├── css/
 │   ├── ui.css          # Theme, font and components (buttons, cards, menus, calendar...)
 │   ├── style.css       # The app's layout, category colours and the cat
@@ -115,3 +117,10 @@ inky/
 ├── widget/             # The iPhone widget
 └── README.md
 ```
+
+## 📄 Copyright, Privacy and Terms
+
+© 2025-2027 Kathleen G. All rights reserved. You're welcome to read the code and to fork it to suggest changes. For anything else, please ask first. Lucide, shadcn/ui and Inter keep their own licences.
+
+* [Privacy](https://itchiii16.github.io/inky/privacy.html): your tasks stay in your browser.
+* [Terms](https://itchiii16.github.io/inky/terms.html): the simple rules for using Inky.
