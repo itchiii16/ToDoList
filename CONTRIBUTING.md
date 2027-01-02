@@ -4,7 +4,7 @@ Thanks for your interest! Bug reports, ideas and fixes are welcome.
 
 ## Report a bug or share an idea
 
-Open an [issue](https://github.com/itchiii16/ToDoList/issues/new/choose) and fill in the template.
+Open an [issue](https://github.com/itchiii16/inky/issues/new/choose) and fill in the template.
 
 ## Change the code
 

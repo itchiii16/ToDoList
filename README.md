@@ -1,6 +1,6 @@
 <br />
 <div align="center">
-  <a href="https://github.com/itchiii16/ToDoList">
+  <a href="https://github.com/itchiii16/inky">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg">
       <img src="assets/logo/logo.svg" alt="Inky logo: the dot on the i is a black cat, and the y has her tail" width="240">
@@ -61,7 +61,7 @@ To run this project locally, you don't need to install anything complex. It runs
 
 1.  **Clone the repo**
     ```sh
-    git clone https://github.com/itchiii16/ToDoList.git
+    git clone https://github.com/itchiii16/inky.git
     ```
 2.  **Navigate to the project folder**
 3.  **Open `index.html`** in your browser.
@@ -87,7 +87,7 @@ The widget keeps its own short list. It can't show the tasks from the website, b
 
 ### The app icon (any phone)
 
-Open [Inky](https://itchiii16.github.io/ToDoList/) in your phone's browser:
+Open [Inky](https://itchiii16.github.io/inky/) in your phone's browser:
 
 * **iPhone:** In Safari, tap **Share**, then **Add to Home Screen**.
 * **Android:** In Chrome, open the **⋮** menu, then tap **Add to Home screen**.
@@ -95,7 +95,7 @@ Open [Inky](https://itchiii16.github.io/ToDoList/) in your phone's browser:
 ## 📂 Project Structure
 
 ```text
-ToDoList/
+inky/
 ├── index.html          # Welcome page, the app, and the icons
 ├── css/
 │   ├── ui.css          # Theme, font and components (buttons, cards, menus, calendar...)

@@ -28,7 +28,7 @@ const listOf = ctx => {
 const leftWords = n => (n === 0 ? "All done" : n === 1 ? "1 task left" : n + " tasks left");
 
 const FULL = { maxWidth: "infinity", maxHeight: "infinity" }, LEFT = { maxWidth: "infinity", frameAlign: "leading" };
-const APP = "https://itchiii16.github.io/ToDoList/";
+const APP = "https://itchiii16.github.io/inky/";
 
 widget = {
     layout: 2,

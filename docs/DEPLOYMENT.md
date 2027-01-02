@@ -1,6 +1,6 @@
 # Putting Inky online
 
-Inky is live at <https://itchiii16.github.io/ToDoList/>. GitHub Pages publishes it from the `main` branch, so **every push to `main` updates the live site**, usually within a few minutes. There is nothing to build.
+Inky is live at <https://itchiii16.github.io/inky/>. GitHub Pages publishes it from the `main` branch, so **every push to `main` updates the live site**, usually within a few minutes. There is nothing to build.
 
 ## Before pushing
 
